@@ -6,13 +6,16 @@
           original="contao/languages/en/tl_imagemask.php">
         <body>
             <trans-unit id="label.0"><source>Image Mask</source><target>Image Mask</target></trans-unit>
-            <trans-unit id="label.1"><source>Image with SVG mask</source><target>Bild mit SVG-Maske</target></trans-unit>
+            <trans-unit id="label.1"><source>Image with mask (SVG, PNG, WebP)</source><target>Bild mit Maske (SVG, PNG, WebP)</target></trans-unit>
 
             <trans-unit id="image.0"><source>Image</source><target>Bild</target></trans-unit>
             <trans-unit id="image.1"><source>The visible image to be masked.</source><target>Das sichtbare Bild (wird maskiert).</target></trans-unit>
 
-            <trans-unit id="maskSvg.0"><source>Mask SVG</source><target>Masken-SVG</target></trans-unit>
-            <trans-unit id="maskSvg.1"><source>SVG file used as a CSS mask.</source><target>SVG-Datei, die als CSS-Maske verwendet wird.</target></trans-unit>
+            <trans-unit id="maskSvg.0"><source>Custom mask (SVG, PNG, WebP)</source><target>Eigene Maske (SVG, PNG, WebP)</target></trans-unit>
+            <trans-unit id="maskSvg.1"><source>Optional. Your own file used as CSS mask. PNG and WebP need transparency. Takes precedence over the brush.</source><target>Optional. Eigene Datei als CSS-Maske. PNG und WebP brauchen Transparenz. Hat Vorrang vor dem Brush.</target></trans-unit>
+
+            <trans-unit id="brush.0"><source>Brush</source><target>Brush</target></trans-unit>
+            <trans-unit id="brush.1"><source>Bundled mask. Only used if no custom mask is selected.</source><target>Mitgelieferte Maske. Wird nur verwendet, wenn keine eigene Maske gewählt ist.</target></trans-unit>
 
             <trans-unit id="bgSize.0"><source>Image scale</source><target>Bild-Skalierung</target></trans-unit>
             <trans-unit id="bgSize.1"><source>Value for <code>background-size</code>.</source><target>Wert für <code>background-size</code>.</target></trans-unit>
@@ -34,6 +37,18 @@
 
             <trans-unit id="customClasses.0"><source>Additional classes</source><target>Zusatz-Klassen</target></trans-unit>
             <trans-unit id="customClasses.1"><source>Optional CSS classes for wrapper.</source><target>Optionale CSS-Klassen für die Hülle.</target></trans-unit>
+
+            <trans-unit id="brushNone"><source>No brush</source><target>Kein Brush</target></trans-unit>
+            <trans-unit id="brushEmpty"><source>No brushes available.</source><target>Keine Brushes vorhanden.</target></trans-unit>
+            <trans-unit id="brushInvalid"><source>The selected brush does not exist.</source><target>Der gewählte Brush existiert nicht.</target></trans-unit>
+            <trans-unit id="brushRequired"><source>Please select a brush or a custom mask.</source><target>Bitte einen Brush oder eine eigene Maske auswählen.</target></trans-unit>
+            <trans-unit id="brushGroups.black"><source>Black</source><target>Schwarz</target></trans-unit>
+            <trans-unit id="brushGroups.white"><source>White</source><target>Weiß</target></trans-unit>
+            <trans-unit id="brushSize"><source>Size</source><target>Größe</target></trans-unit>
+            <trans-unit id="brushMode"><source>Mode</source><target>Modus</target></trans-unit>
+            <trans-unit id="brushModeNormal"><source>Normal</source><target>Normal</target></trans-unit>
+            <trans-unit id="brushModeInvert"><source>Inverted</source><target>Invertiert</target></trans-unit>
+            <trans-unit id="brushToggle"><source>Select bundled brush</source><target>Mitgelieferten Brush auswählen</target></trans-unit>
         </body>
     </file>
 </xliff>

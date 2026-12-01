@@ -1,0 +1,173 @@
+/* Brush-Auswahl im Backend: Kacheln mit Vorschau */
+.imagemask-brush-picker {
+    margin: 4px 0 2px;
+    border: 1px solid var(--border, #ddd);
+    border-radius: 6px;
+}
+
+/* Kopfzeile des Aufklappbereichs */
+.imagemask-brush-picker__toggle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 8px 12px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.imagemask-brush-picker__toggle {
+    list-style: none;
+}
+
+.imagemask-brush-picker__toggle::-webkit-details-marker {
+    display: none;
+}
+
+/* Pfeil: zeigt nach rechts, aufgeklappt nach unten */
+.imagemask-brush-picker__toggle::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    margin: 0 2px 0 2px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform .15s;
+    flex-shrink: 0;
+}
+
+.imagemask-brush-picker[open] > .imagemask-brush-picker__toggle::before {
+    transform: rotate(45deg);
+}
+
+.imagemask-brush-picker__title {
+    font-weight: 600;
+}
+
+.imagemask-brush-picker__current {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: .8rem;
+    opacity: .85;
+}
+
+.imagemask-brush-picker__current img {
+    width: 48px;
+    height: 30px;
+    object-fit: contain;
+    border-radius: 3px;
+    background: repeating-conic-gradient(#e6e6e6 0 25%, #fff 0 50%) 0 0 / 8px 8px;
+}
+
+.imagemask-brush-picker[open] > .imagemask-brush-picker__toggle {
+    border-bottom: 1px solid var(--border, #ddd);
+}
+
+.imagemask-brush-picker__body {
+    padding: 12px;
+}
+
+.imagemask-brush-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 10px;
+}
+
+.imagemask-brush-group {
+    margin-top: 14px;
+}
+
+.imagemask-brush-group__title {
+    margin: 0 0 6px;
+    font-size: .8rem;
+    font-weight: 600;
+}
+
+.imagemask-brush {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 6px;
+    border: 2px solid var(--border, #ddd);
+    border-radius: 6px;
+}
+
+.imagemask-brush > label {
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.imagemask-brush:hover {
+    border-color: var(--hover-row, #bbb);
+}
+
+.imagemask-brush input {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    margin: 0;
+    z-index: 1;
+}
+
+.imagemask-brush__preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 90px;
+    border-radius: 4px;
+    /* Schachbrett, damit Form und Transparenz sichtbar sind (auch im Dark Mode) */
+    background: repeating-conic-gradient(#e6e6e6 0 25%, #fff 0 50%) 0 0 / 16px 16px;
+    overflow: hidden;
+}
+
+/* Helle (weiße) Brushes: dunkles Schachbrett */
+.imagemask-brush--light .imagemask-brush__preview {
+    background: repeating-conic-gradient(#3a3a3a 0 25%, #555 0 50%) 0 0 / 16px 16px;
+}
+
+.imagemask-brush__preview img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.imagemask-brush__none {
+    font-size: 2rem;
+    color: #999;
+}
+
+.imagemask-brush__label {
+    margin-top: 5px;
+    font-size: .75rem;
+    line-height: 1.3;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.imagemask-brush:has(input:checked) {
+    border-color: var(--contao, #f47c00);
+    box-shadow: 0 0 0 1px var(--contao, #f47c00);
+}
+
+/* Größe und Modus unter der Kachel, mit kleinem Pfeil rechts */
+.imagemask-brush__select {
+    width: 100%;
+    margin-top: 5px;
+    padding: 2px 20px 2px 4px;
+    font-size: .75rem;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23777' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 6px center;
+    background-size: 9px 6px;
+}
+
+/* brushes.json "newRow": true -> neue Zeile, ganz links */
+.imagemask-brush--new-row {
+    grid-column-start: 1;
+}

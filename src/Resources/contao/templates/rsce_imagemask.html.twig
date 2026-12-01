@@ -24,8 +24,18 @@
     ? maskSvg.path
     : (maskUuid ? insert_tag('file::' ~ maskUuid) : '') %}
 
+{# Mitgelieferter Brush (Pfad relativ zum Brush-Ordner, z. B. "1024/black/brush-01-black-1024.webp",
+   bei invertiert mit Zusatz "|invert") #}
+{% set brushValue = (brush is defined and brush is not iterable) ? brush|default('') : '' %}
+{% set brushFile = brushValue|split('|')|first %}
+{% set brushInvert = brushValue ends with '|invert' %}
+{% set brushPath = (brushFile and brushFile matches '/^(?:[A-Za-z0-9][A-Za-z0-9_-]*\\/){0,2}[A-Za-z0-9][A-Za-z0-9._-]*\\.(?:svg|png|webp)$/i')
+    ? 'bundles/contaoimagemask/brushes/' ~ brushFile
+    : '' %}
+
 {% set imgSrc  = imgPath  ? asset(imgPath)  : '' %}
-{% set maskSrc = maskPath ? asset(maskPath) : '' %}
+{# Eigene Maske hat Vorrang vor dem Brush #}
+{% set maskSrc = maskPath ? asset(maskPath) : (brushPath ? asset(brushPath) : '') %}
 
 {# Alt-Text #}
 {% set altText = (imgFigure is defined and imgFigure.image is defined and imgFigure.image.meta.alt)
@@ -37,6 +47,8 @@
 {% set bpos  = bgPosition|default('center') %}
 {% set maskSync = maskSync|default(false) %}
 {% set mSync = maskSync is same as(true) or maskSync == 1 %}
+{# Invertieren gilt nur für den Brush, nicht für eine eigene Maske #}
+{% set mInvert = brushInvert and not maskPath %}
 
 {# background-size aus Auswahl mappen (2-Wert-Syntax unterstützen) #}
 {% set bsize = {
@@ -61,7 +73,17 @@
     "background-size:" ~ bsize
 ]) %}
 
-{% if maskSrc %}
+{% if maskSrc and mInvert %}
+    {# Umgekehrt: volle Fläche als zweite Ebene, die Maskenform wird davon abgezogen #}
+    {% set rules = rules|merge([
+        "-webkit-mask-image:url('" ~ maskSrc ~ "'),linear-gradient(#000 0 0)",
+        "mask-image:url('" ~ maskSrc ~ "'),linear-gradient(#000 0 0)",
+        "-webkit-mask-repeat:no-repeat", "mask-repeat:no-repeat",
+        "-webkit-mask-position:" ~ bpos ~ ",0 0", "mask-position:" ~ bpos ~ ",0 0",
+        "-webkit-mask-size:" ~ msize ~ ",100% 100%", "mask-size:" ~ msize ~ ",100% 100%",
+        "-webkit-mask-composite:xor", "mask-composite:exclude"
+    ]) %}
+{% elseif maskSrc %}
     {% set rules = rules|merge([
         "-webkit-mask-image:url('" ~ maskSrc ~ "')",
         "mask-image:url('" ~ maskSrc ~ "')",

@@ -1,32 +1,59 @@
 {
-  "name": "swoopde/contao-imagemask-bundle",
-  "description": "Image+SVG Mask content element via RSCE for Contao 4.13 & 5.x",
-  "type": "contao-bundle",
-  "license": "MIT",
-  "authors": [
-    {
-      "name": "Andreas Schreck",
-      "email": "as@swoop.pro",
-      "homepage": "https://swoop.de",
-      "role": "Developer"
+    "name": "swoopde/contao-imagemask-bundle",
+    "description": "Image+SVG Mask content element via RSCE for Contao 4.13, 5.x & 6.x",
+    "type": "contao-bundle",
+    "keywords": [
+        "contao",
+        "contao-bundle",
+        "rsce",
+        "rocksolid-custom-elements",
+        "content-element",
+        "image",
+        "image-mask",
+        "svg",
+        "svg-mask",
+        "css-mask",
+        "mask-image",
+        "clip-path",
+        "shape",
+        "responsive",
+        "web-design",
+        "bildmaske",
+        "maske",
+        "bild-form"
+    ],
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Andreas Schreck",
+            "email": "as@swoop.pro",
+            "homepage": "https://swoop.de",
+            "role": "Developer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/swoopde/contao-imagemask-bundle/issues",
+        "source": "https://github.com/swoopde/contao-imagemask-bundle"
+    },
+    "homepage": "https://swoop.de",
+    "require": {
+        "php": ">=7.4",
+        "contao/core-bundle": "^4.13 || ^5.0 || ^6.0",
+        "madeyourday/contao-rocksolid-custom-elements": "^2.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "swoopde\\ContaoImageMaskBundle\\": "src/"
+        }
+    },
+    "extra": {
+        "contao-manager-plugin": "swoopde\\ContaoImageMaskBundle\\ContaoManager\\Plugin",
+        "swoop": {
+            "license": "Swoop Attribution License 1.0",
+            "license-file": "LICENSE.md",
+            "attribution-required": true,
+            "attribution-file": "ATTRIBUTION.md",
+            "attribution-url": "https://swoop.de/contao/image-mask-bundle"
+        }
     }
-  ],
-  "support": {
-    "issues": "https://github.com/swoopde/contao-imagemask-bundle/issues",
-    "source": "https://github.com/swoopde/contao-imagemask-bundle"
-  },
-  "homepage": "https://swoop.de",
-  "require": {
-    "php": ">=7.4",
-    "contao/core-bundle": "^4.13 || ^5.0",
-    "madeyourday/contao-rocksolid-custom-elements": "^2.4"
-  },
-  "autoload": {
-    "psr-4": {
-      "swoopde\\ContaoImageMaskBundle\\": "src/"
-    }
-  },
-  "extra": {
-    "contao-manager-plugin": "swoopde\\ContaoImageMaskBundle\\ContaoManager\\Plugin"
-  }
 }

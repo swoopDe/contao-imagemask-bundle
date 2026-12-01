@@ -5,6 +5,7 @@
 
 $GLOBALS['TL_LANG']['tl_content']['rsce_field_image']         = &$GLOBALS['TL_LANG']['tl_imagemask']['image'];
 $GLOBALS['TL_LANG']['tl_content']['rsce_field_maskSvg']       = &$GLOBALS['TL_LANG']['tl_imagemask']['maskSvg'];
+$GLOBALS['TL_LANG']['tl_content']['rsce_field_brush']         = &$GLOBALS['TL_LANG']['tl_imagemask']['brush'];
 $GLOBALS['TL_LANG']['tl_content']['rsce_field_bgSize']        = &$GLOBALS['TL_LANG']['tl_imagemask']['bgSize'];
 $GLOBALS['TL_LANG']['tl_content']['rsce_field_bgPosition']    = &$GLOBALS['TL_LANG']['tl_imagemask']['bgPosition'];
 $GLOBALS['TL_LANG']['tl_content']['rsce_field_maskSync']      = &$GLOBALS['TL_LANG']['tl_imagemask']['maskSync'];

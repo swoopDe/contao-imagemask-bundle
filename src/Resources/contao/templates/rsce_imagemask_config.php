@@ -35,6 +35,7 @@ return [
                 'fieldType'  => 'radio',
                 'extensions' => 'jpg,jpeg,png,webp,avif',
                 'mandatory'  => true,
+                'tl_class'   => 'w50 clr',
             ],
         ],
 
@@ -44,8 +45,22 @@ return [
             'eval'      => [
                 'filesOnly'  => true,
                 'fieldType'  => 'radio',
-                'extensions' => 'svg',
-                'mandatory'  => true,
+                // Masken brauchen Transparenz, daher kein JPG
+                'extensions' => 'svg,png,webp',
+                // optional: alternativ kann ein mitgelieferter Brush gewählt werden
+                'mandatory'  => false,
+                'tl_class'   => 'w50',
+            ],
+        ],
+
+        // Mitgelieferte Brushes (Kacheln mit Vorschau). Eine eigene Maske (maskSvg) hat Vorrang.
+        'brush' => [
+            'label'     => $lbl('brush'),
+            'inputType' => 'imagemaskBrushPicker',
+            'eval'      => [
+                'tl_class'        => 'clr',
+                // Fehler, wenn weder Brush noch eigene Maske gesetzt ist
+                'alternativeField' => 'rsce_field_maskSvg',
             ],
         ],
 
@@ -61,6 +76,7 @@ return [
                 'auto_100'  => 'Höhe 100% (Breite auto)',
             ],
             'default'   => 'cover',
+            'eval'      => ['tl_class' => 'w50 clr'],
         ],
 
         'bgPosition' => [
@@ -76,6 +92,7 @@ return [
                 'center bottom' => 'center bottom',
             ],
             'default'   => 'center',
+            'eval'      => ['tl_class' => 'w50'],
         ],
 
         // Maske explizit ans Bild koppeln (mask-size & -position = background-size & -position)
