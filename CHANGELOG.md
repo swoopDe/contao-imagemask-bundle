@@ -1,3 +1,12 @@
+## [2.0.1] - 2026-12-02
+
+### Added
+
+- Bundled brushes in 2560 px (`brushes/2560/black/brush-NN-black-2560.webp`, WebP with
+  transparency) for large elements and high-resolution screens such as 4K. The brush
+  picker offers 2560 px as a fourth size; for newly selected brushes the largest size is
+  preselected. Existing elements keep their stored size.
+
 ## [2.0.0]
 
 ### Added

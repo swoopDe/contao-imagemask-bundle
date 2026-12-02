@@ -45,7 +45,7 @@ Das Bundle bringt fertige Masken („Brushes“) mit. Sie werden im Backend als 
 * Eine **eigene Maske (SVG)** hat immer Vorrang vor dem Brush.
 * Mindestens eins von beiden muss gesetzt sein.
 * Masken und Brushes: SVG, PNG oder WebP. PNG und WebP brauchen Transparenz – deckende Pixel zeigen das Bild, transparente schneiden es weg, halbtransparente maskieren teilweise (weiche Pinselkanten). Raster-Brushes ausreichend groß anlegen (ca. 2000–2500 px), sonst werden die Kanten bei großen Bildern unscharf.
-* Ablage: `src/Resources/public/brushes/{größe}/{farbe}/{name}-{farbe}-{größe}.webp`, z. B. `1024/black/brush-01-black-1024.webp`. Mitgeliefert sind 40 Brushes in 768, 1024 und 1280 px. Die Farbe des Brushes spielt für die Maske keine Rolle, nur die Transparenz.
+* Ablage: `src/Resources/public/brushes/{größe}/{farbe}/{name}-{farbe}-{größe}.webp`, z. B. `1024/black/brush-01-black-1024.webp`. Mitgeliefert sind 40 Brushes in 768, 1024, 1280 und 2560 px. Die 2560-px-Variante ist für große Elemente und hochauflösende Bildschirme (z. B. 4K) gedacht, damit die Pinselkanten scharf bleiben; bei neu gewählten Brushes ist die größte Variante vorausgewählt. Die Farbe des Brushes spielt für die Maske keine Rolle, nur die Transparenz.
 * Im Backend ist die Auswahl zugeklappt: Die Kopfzeile „Mitgelieferten Brush auswählen“ zeigt die aktuelle Auswahl, ein Klick öffnet die Kacheln. Pro Brush gibt es eine Kachel, gruppiert nach Farbe. Unter jeder Kachel werden die Größe (Standard: die größte) und der Modus „Normal“ oder „Invertiert“ gewählt. Gespeichert wird der Pfad der gewählten Variante.
 * Reihenfolge und Namen (DE/EN) optional in `brushes.json`, Schlüssel ohne Größe:
 ```json
@@ -115,7 +115,7 @@ The bundle ships with ready-made masks ("brushes"). They are shown in the backen
 * A **custom mask (SVG)** always takes precedence over the brush.
 * At least one of them must be set.
 * Masks and brushes: SVG, PNG or WebP. PNG and WebP need transparency – opaque pixels show the image, transparent ones cut it away, semi-transparent ones mask partially (soft brush edges). Make raster brushes large enough (approx. 2000–2500 px), otherwise edges get blurry on large images.
-* Storage: `src/Resources/public/brushes/{size}/{color}/{name}-{color}-{size}.webp`, e.g. `1024/black/brush-01-black-1024.webp`. 40 brushes are bundled in 768, 1024 and 1280 px. The brush color does not matter for the mask, only its transparency.
+* Storage: `src/Resources/public/brushes/{size}/{color}/{name}-{color}-{size}.webp`, e.g. `1024/black/brush-01-black-1024.webp`. 40 brushes are bundled in 768, 1024, 1280 and 2560 px. The 2560 px variant is meant for large elements and high-resolution screens (e.g. 4K) so the brush edges stay sharp; for newly selected brushes the largest variant is preselected. The brush color does not matter for the mask, only its transparency.
 * In the backend the picker is collapsed: the header "Select bundled brush" shows the current selection, a click opens the tiles. The backend shows one tile per brush, grouped by color, with a size select (default: largest) and a mode select (normal or inverted) below each tile. The path of the selected variant is stored.
 * Order and names (DE/EN) can optionally be set in `brushes.json` (see above).
 * Contao publishes the folder automatically under `public/bundles/contaoimagemask/brushes/` on `composer install/update`.
