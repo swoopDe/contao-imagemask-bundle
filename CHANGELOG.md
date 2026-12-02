@@ -1,3 +1,12 @@
+## [2.0.2] - 2026-12-02
+
+### Changed
+
+- All 40 bundled brushes redrawn in every size (768, 1024, 1280 and 2560 px): sharper
+  edges, more detail and more transparent margin around the stroke. File names and
+  folders are unchanged, so existing elements keep working and use the new brushes
+  automatically.
+
 ## [2.0.1] - 2026-12-02
 
 ### Added
